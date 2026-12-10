@@ -41,6 +41,7 @@ const sessionsInitiales = [
     format: "Individuel",
     lieu: "En ligne",
     date: "Vendredi 10h00",
+    lien: "https://meet.google.com/new",
     inscrits: 0
   }
 ];
