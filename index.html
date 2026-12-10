@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entraide Étudiante - Plateforme scolaire</title>
+  <meta name="description" content="Partage de notes de cours, organisation de tutorat, forums par cours et carte des lieux d'étude.">
+  
+  <!-- Bibliothèque Leaflet (mentionnée dans le cours pour la cartographie) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="entete-principal">
+    <div class="conteneur-barre">
+      <div class="logo-zone">
+        <h1>UniAide</h1>
+        <span class="badge-univ" id="affichage-universite">UQAC</span>
+      </div>
+      
+      <nav aria-label="Navigation principale">
+        <ul class="menu-nav">
+          <li><a href="#section-notes">Notes de cours</a></li>
+          <li><a href="#section-tutorat">Tutorat</a></li>
+          <li><a href="#section-forums">Forums</a></li>
+          <li><a href="#section-carte">Lieux d'étude</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenu-principal">
+
+    <!-- Bandeau d'accueil et gestion de l'établissement (échange scolaire) -->
+    <section class="section-intro">
+      <h2>Entraide scolaire entre étudiants</h2>
+      <p>Partagez vos notes, organisez des séances de révision et trouvez des réponses à vos blocages.</p>
+      
+      <form id="form-universite" class="form-inline">
+        <label for="choix-univ">Votre établissement actuel (échange scolaire) :</label>
+        <select id="choix-univ" name="universite">
+          <option value="UQAC">UQAC - Université du Québec à Chicoutimi</option>
+          <option value="ULaval">Université Laval</option>
+          <option value="UdeM">Université de Montréal</option>
+          <option value="UQAM">UQAM</option>
+        </select>
+        <button type="submit" class="btn-secondaire">Changer d'université</button>
+      </form>
+    </section>
+
+    <!-- SECTION 1 : Partage de notes de cours -->
+    <section id="section-notes" class="bloc-section">
+      <header class="entete-section">
+        <h2>Partage de notes de cours</h2>
+        <p>Déposez ou consultez les résumés des séances par matière.</p>
+      </header>
+
+      <div class="grille-deux-colonnes">
+        <form id="form-note" class="carte-formulaire">
+          <fieldset>
+            <legend>Publier une note</legend>
+            
+            <div class="champ">
+              <label for="note-cours">Sigle ou nom du cours :</label>
+              <input type="text" id="note-cours" name="cours" placeholder="Ex. 8WEB101" required>
+            </div>
+
+            <div class="champ">
+              <label for="note-titre">Titre du chapitre ou sujet :</label>
+              <input type="text" id="note-titre" name="titre" placeholder="Ex. Flexbox et CSS Grid" required>
+            </div>
+
+            <div class="champ">
+              <label for="note-contenu">Résumé / Points clés :</label>
+              <textarea id="note-contenu" name="contenu" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-principal">Ajouter la note</button>
+          </fieldset>
+        </form>
+
+        <div class="zone-liste">
+          <div class="barre-filtre">
+            <label for="filtre-notes">Filtrer par cours :</label>
+            <input type="text" id="filtre-notes" placeholder="Tapez un cours...">
+          </div>
+          <div id="liste-notes" class="grille-cartes">
+            <!-- Les cartes de notes sont injectées par script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : Sessions de tutorat (individuel ou groupé, en ligne ou présentiel) -->
+    <section id="section-tutorat" class="bloc-section">
+      <header class="entete-section">
+        <h2>Sessions de tutorat</h2>
+        <p>Proposez ou rejoignez une séance d'aide en ligne, sur le campus ou à domicile.</p>
+      </header>
+
+      <div class="grille-deux-colonnes">
+        <form id="form-tutorat" class="carte-formulaire">
+          <fieldset>
+            <legend>Organiser une session</legend>
+
+            <div class="champ">
+              <label for="tut-matiere">Matière concernée :</label>
+              <input type="text" id="tut-matiere" name="matiere" placeholder="Ex. JavaScript Asynchrone" required>
+            </div>
+
+            <div class="champ">
+              <label for="tut-format">Format :</label>
+              <select id="tut-format" name="format">
+                <option value="Individuel">Individuel</option>
+                <option value="Groupé">Groupé</option>
+              </select>
+            </div>
+
+            <div class="champ">
+              <label for="tut-lieu">Modalité / Lieu :</label>
+              <select id="tut-lieu" name="lieu">
+                <option value="En ligne">En ligne</option>
+                <option value="Campus (bibliothèque / salle)">Présentiel - Enceinte de l'établissement</option>
+                <option value="Chez l'étudiant">Présentiel - Chez l'étudiant</option>
+              </select>
+            </div>
+
+            <div class="champ">
+              <label for="tut-date">Date et heure :</label>
+              <input type="text" id="tut-date" name="date" placeholder="Ex. Jeudi 14h00" required>
+            </div>
+
+            <button type="submit" class="btn-principal">Créer la session</button>
+          </fieldset>
+        </form>
+
+        <div id="liste-tutorat" class="grille-cartes">
+          <!-- Les sessions de tutorat apparaissent ici -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : Forums par cours ou professeur -->
+    <section id="section-forums" class="bloc-section">
+      <header class="entete-section">
+        <h2>Forums d'entraide (Cours & Professeurs)</h2>
+        <p>Posez vos questions lorsqu'une notion reste floue.</p>
+      </header>
+
+      <div class="grille-deux-colonnes">
+        <form id="form-forum" class="carte-formulaire">
+          <fieldset>
+            <legend>Ouvrir un sujet</legend>
+
+            <div class="champ">
+              <label for="forum-categorie">Catégorie :</label>
+              <select id="forum-categorie" name="categorie">
+                <option value="Cours">Par cours</option>
+                <option value="Professeur">Par professeur</option>
+              </select>
+            </div>
+
+            <div class="champ">
+              <label for="forum-cible">Nom du cours ou du professeur :</label>
+              <input type="text" id="forum-cible" name="cible" placeholder="Ex. 8WEB101 ou Prof. Tremblay" required>
+            </div>
+
+            <div class="champ">
+              <label for="forum-question">Votre question ou incompréhension :</label>
+              <textarea id="forum-question" name="question" rows="3" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-principal">Publier sur le forum</button>
+          </fieldset>
+        </form>
+
+        <div id="liste-forums" class="pile-sujets">
+          <!-- Sujets de discussion et réponses -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : Carte interactive des meilleurs endroits pour étudier -->
+    <section id="section-carte" class="bloc-section">
+      <header class="entete-section">
+        <h2>Carte des meilleurs endroits pour étudier</h2>
+        <p>Repérez les bibliothèques, cafés calmes et espaces de travail autour du campus.</p>
+      </header>
+
+      <div class="conteneur-carte-grille">
+        <div id="carte-etude" class="zone-carte"></div>
+        
+        <aside class="liste-lieux">
+          <h3>Lieux recommandés</h3>
+          <ul id="liste-points-etude">
+            <!-- Liste synchronisée avec les marqueurs Leaflet -->
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied-page">
+    <p>© 2026 UniAide - Plateforme d'entraide scolaire</p>
+  </footer>
+
+  <!-- Scripts placés en fin de body selon les bonnes pratiques du cours -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
