@@ -6,7 +6,6 @@
   <title>Entraide Étudiante - Plateforme scolaire</title>
   <meta name="description" content="Partage de notes de cours, organisation de tutorat, forums par cours et carte des lieux d'étude.">
   
-  <!-- Bibliothèque Leaflet (mentionnée dans le cours pour la cartographie) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -15,7 +14,7 @@
   <header class="entete-principal">
     <div class="conteneur-barre">
       <div class="logo-zone">
-        <h1>UniAide</h1>
+        <h1>Tutorium</h1>
         <span class="badge-univ" id="affichage-universite">UQAC</span>
       </div>
       
@@ -32,7 +31,6 @@
 
   <main class="contenu-principal">
 
-    <!-- Bandeau d'accueil et gestion de l'établissement (échange scolaire) -->
     <section class="section-intro">
       <h2>Entraide scolaire entre étudiants</h2>
       <p>Partagez vos notes, organisez des séances de révision et trouvez des réponses à vos blocages.</p>
@@ -49,7 +47,6 @@
       </form>
     </section>
 
-    <!-- SECTION 1 : Partage de notes de cours -->
     <section id="section-notes" class="bloc-section">
       <header class="entete-section">
         <h2>Partage de notes de cours</h2>
@@ -72,7 +69,7 @@
             </div>
 
             <div class="champ">
-              <label for="note-contenu">Résumé / Points clés :</label>
+              <label for="note-contenu">Résumé/Points clés :</label>
               <textarea id="note-contenu" name="contenu" rows="4" required></textarea>
             </div>
 
@@ -86,16 +83,14 @@
             <input type="text" id="filtre-notes" placeholder="Tapez un cours...">
           </div>
           <div id="liste-notes" class="grille-cartes">
-            <!-- Les cartes de notes sont injectées par script.js -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2 : Sessions de tutorat (individuel ou groupé, en ligne ou présentiel) -->
     <section id="section-tutorat" class="bloc-section">
       <header class="entete-section">
-        <h2>Sessions de tutorat</h2>
+        <h2>Sessions de tutorats</h2>
         <p>Proposez ou rejoignez une séance d'aide en ligne, sur le campus ou à domicile.</p>
       </header>
 
@@ -118,7 +113,7 @@
             </div>
 
             <div class="champ">
-              <label for="tut-lieu">Modalité / Lieu :</label>
+              <label for="tut-lieu">Modalité/Lieu :</label>
               <select id="tut-lieu" name="lieu">
                 <option value="En ligne">En ligne</option>
                 <option value="Campus (bibliothèque / salle)">Présentiel - Enceinte de l'établissement</option>
@@ -136,12 +131,10 @@
         </form>
 
         <div id="liste-tutorat" class="grille-cartes">
-          <!-- Les sessions de tutorat apparaissent ici -->
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3 : Forums par cours ou professeur -->
     <section id="section-forums" class="bloc-section">
       <header class="entete-section">
         <h2>Forums d'entraide (Cours & Professeurs)</h2>
@@ -176,12 +169,10 @@
         </form>
 
         <div id="liste-forums" class="pile-sujets">
-          <!-- Sujets de discussion et réponses -->
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4 : Carte interactive des meilleurs endroits pour étudier -->
     <section id="section-carte" class="bloc-section">
       <header class="entete-section">
         <h2>Carte des meilleurs endroits pour étudier</h2>
@@ -194,7 +185,6 @@
         <aside class="liste-lieux">
           <h3>Lieux recommandés</h3>
           <ul id="liste-points-etude">
-            <!-- Liste synchronisée avec les marqueurs Leaflet -->
           </ul>
         </aside>
       </div>
@@ -203,10 +193,9 @@
   </main>
 
   <footer class="pied-page">
-    <p>© 2026 UniAide - Plateforme d'entraide scolaire</p>
+    <p>© 2026 Tutorium - Plateforme d'entraide scolaire</p>
   </footer>
 
-  <!-- Scripts placés en fin de body selon les bonnes pratiques du cours -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="script.js"></script>
 </body>

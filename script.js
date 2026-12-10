@@ -1,4 +1,3 @@
-// --- 1. Gestion de l'université (avec sauvegarde localStorage) ---
 const selectUniv = document.getElementById("choix-univ");
 const badgeUniv = document.getElementById("affichage-universite");
 const formUniv = document.getElementById("form-universite");
@@ -16,7 +15,6 @@ formUniv.addEventListener("submit", function (e) {
   localStorage.setItem("uniaide_univ", nouvelleUniv);
 });
 
-// --- 2. Données initiales et persistance localStorage ---
 const notesInitiales = [
   {
     cours: "8WEB101",
@@ -76,7 +74,6 @@ function sauvegarderTout() {
   localStorage.setItem("uniaide_forums", JSON.stringify(forums));
 }
 
-// --- 3. Affichage et ajout des Notes de cours ---
 const conteneurNotes = document.getElementById("liste-notes");
 const champFiltreNotes = document.getElementById("filtre-notes");
 
@@ -125,7 +122,6 @@ champFiltreNotes.addEventListener("input", function (e) {
   afficherNotes(e.target.value);
 });
 
-// --- 4. Affichage et création des Sessions de tutorat ---
 const conteneurTutorat = document.getElementById("liste-tutorat");
 
 function afficherSessions() {
@@ -177,7 +173,6 @@ document.getElementById("form-tutorat").addEventListener("submit", function (e) 
   e.target.reset();
 });
 
-// --- 5. Affichage et gestion des Forums ---
 const conteneurForums = document.getElementById("liste-forums");
 
 function afficherForums() {
@@ -248,7 +243,6 @@ document.getElementById("form-forum").addEventListener("submit", function (e) {
   e.target.reset();
 });
 
-// --- 6. Carte interactive des lieux d'étude (Leaflet) ---
 const lieuxEtude = [
   {
     nom: "Bibliothèque Paul-Émile-Boulet (UQAC)",
@@ -296,7 +290,6 @@ lieuxEtude.forEach(function (lieu) {
   listePoints.appendChild(li);
 });
 
-// Initialisation de l'affichage au chargement
 afficherNotes();
 afficherSessions();
 afficherForums();

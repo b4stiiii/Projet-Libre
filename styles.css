@@ -1,4 +1,3 @@
-/* Variables CSS pour la palette bleu, vert foncé et bleu clair */
 :root {
   --bleu-fonce: #123c69;
   --vert-fonce: #1b4d3e;
@@ -23,7 +22,6 @@ body {
   line-height: 1.5;
 }
 
-/* En-tête et navigation avec Flexbox */
 .entete-principal {
   background-color: var(--bleu-fonce);
   color: var(--blanc);
@@ -76,14 +74,12 @@ body {
   color: var(--blanc);
 }
 
-/* Conteneur principal */
 .contenu-principal {
   max-width: 1200px;
   margin: 0 auto;
   padding: 1.5rem 1rem;
 }
 
-/* Section introduction & sélection d'université */
 .section-intro {
   background-color: var(--bleu-clair);
   border-left: 5px solid var(--vert-fonce);
@@ -106,7 +102,6 @@ body {
   align-items: center;
 }
 
-/* Sections du site */
 .bloc-section {
   background-color: var(--blanc);
   border: 1px solid var(--bordure);
@@ -125,14 +120,12 @@ body {
   color: var(--vert-fonce);
 }
 
-/* Disposition Mobile First en 1 colonne */
 .grille-deux-colonnes {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
-/* Formulaires */
 .carte-formulaire fieldset {
   border: 1px solid var(--bordure);
   border-radius: 6px;
@@ -171,7 +164,6 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--bleu-moyen);
 }
 
-/* Boutons et transitions CSS */
 .btn-principal {
   background-color: var(--vert-fonce);
   color: var(--blanc);
@@ -201,7 +193,6 @@ input:focus, select:focus, textarea:focus {
   background-color: var(--vert-fonce);
 }
 
-/* Grille adaptative automatique pour les cartes */
 .grille-cartes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -282,7 +273,6 @@ input:focus, select:focus, textarea:focus {
   flex: 1;
 }
 
-/* Carte interactive */
 .conteneur-carte-grille {
   display: grid;
   grid-template-columns: 1fr;
@@ -326,7 +316,6 @@ input:focus, select:focus, textarea:focus {
   background-color: #dbeafe;
 }
 
-/* Pied de page */
 .pied-page {
   background-color: var(--vert-fonce);
   color: var(--blanc);
@@ -335,7 +324,6 @@ input:focus, select:focus, textarea:focus {
   margin-top: 2rem;
 }
 
-/* Media query pour écrans moyens et grands (approche mobile-first) */
 @media (min-width: 768px) {
   .conteneur-barre {
     flex-direction: row;
